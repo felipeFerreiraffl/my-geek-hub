@@ -1,0 +1,16 @@
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--color-neutral-darker);
+  --color-surface: var(--color-neutral-dark);
+  --color-foreground: var(--color-neutral-light);
+  --color-muted-foreground: var(--color-neutral-gray);
+  --color-border: var(--color-neutral-gray);
+
+  --color-primary: var(--color-primary-main);
+  --color-primary-foreground: var(--color-neutral-darker);
+  --color-ring: var(--color-primary-main);
+
+  --color-rating: var(--color-other-gold);
+}

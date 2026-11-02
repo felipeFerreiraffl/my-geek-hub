@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "tokens:build": "node scripts/build-tokens.mts",
+    "predev": "npm run tokens:build",
     "dev": "next dev",
+    "prebuild": "npm run tokens:build",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.1.6",
+    "next": "^16.4.4",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },

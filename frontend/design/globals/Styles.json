@@ -1,0 +1,242 @@
+{
+  "Body": {
+    "Small": {
+      "$value": "12",
+      "$type": "fontSizes",
+      "$description": ""
+    },
+    "Large": {
+      "$value": "18",
+      "$type": "fontSizes",
+      "$description": ""
+    },
+    "Base": {
+      "$value": "16",
+      "$type": "fontSizes",
+      "$description": ""
+    },
+    "Medium": {
+      "$value": "14",
+      "$type": "fontSizes",
+      "$description": ""
+    }
+  },
+  "Regular": {
+    "$value": "400",
+    "$type": "fontWeights",
+    "$description": ""
+  },
+  "Medium": {
+    "$value": "500",
+    "$type": "fontWeights",
+    "$description": ""
+  },
+  "Stroke": {
+    "ExtraThin": {
+      "$value": "0.5",
+      "$type": "borderWidth",
+      "$description": ""
+    },
+    "Thin": {
+      "$value": "1",
+      "$type": "borderWidth",
+      "$description": ""
+    },
+    "Regular": {
+      "$value": "1.5",
+      "$type": "borderWidth",
+      "$description": ""
+    },
+    "Bold": {
+      "$value": "2",
+      "$type": "borderWidth",
+      "$description": ""
+    }
+  },
+  "Body-font": {
+    "$value": [
+      "IBM Plex Sans"
+    ],
+    "$type": "fontFamilies",
+    "$description": ""
+  },
+  "Bookmark": {
+    "Paused": {
+      "$value": "#33A6B8",
+      "$type": "color",
+      "$description": ""
+    },
+    "Dropped": {
+      "$value": "#F36D58",
+      "$type": "color",
+      "$description": ""
+    },
+    "Watching": {
+      "$value": "#52ECC0",
+      "$type": "color",
+      "$description": ""
+    },
+    "Planned": {
+      "$value": "#8D8D8D",
+      "$type": "color",
+      "$description": ""
+    },
+    "Completed": {
+      "$value": "#6DD761",
+      "$type": "color",
+      "$description": ""
+    }
+  },
+  "Primary": {
+    "Pressed": {
+      "$value": "#36BE97",
+      "$type": "color",
+      "$description": ""
+    },
+    "Main": {
+      "$value": "#52ECC0",
+      "$type": "color",
+      "$description": ""
+    },
+    "Hover": {
+      "$value": "#74F8D3",
+      "$type": "color",
+      "$description": ""
+    },
+    "Muted": {
+      "$value": "#286E5A",
+      "$type": "color",
+      "$description": ""
+    }
+  },
+  "Neutral": {
+    "Light": {
+      "$value": "#f0f0f0",
+      "$type": "color",
+      "$description": ""
+    },
+    "Dark": {
+      "$value": "#1A1A1A",
+      "$type": "color",
+      "$description": ""
+    },
+    "Darker": {
+      "$value": "#080808",
+      "$type": "color",
+      "$description": ""
+    },
+    "Gray": {
+      "$value": "#8D8D8D",
+      "$type": "color",
+      "$description": ""
+    }
+  },
+  "Bold": {
+    "$value": "700",
+    "$type": "fontWeights",
+    "$description": ""
+  },
+  "Radius": {
+    "Small": {
+      "$value": "2",
+      "$type": "borderRadius",
+      "$description": ""
+    },
+    "Medium": {
+      "$value": "4",
+      "$type": "borderRadius",
+      "$description": ""
+    },
+    "Base": {
+      "$value": "8",
+      "$type": "borderRadius",
+      "$description": ""
+    },
+    "Large": {
+      "$value": "12",
+      "$type": "borderRadius",
+      "$description": ""
+    },
+    "X-Large": {
+      "$value": "20",
+      "$type": "borderRadius",
+      "$description": ""
+    }
+  },
+  "Other": {
+    "Gold": {
+      "$value": "#F8D32D",
+      "$type": "color",
+      "$description": ""
+    }
+  },
+  "Heading-font": {
+    "$value": [
+      "Bricolage Grotesque"
+    ],
+    "$type": "fontFamilies",
+    "$description": ""
+  },
+  "Heading": {
+    "H5": {
+      "$value": {
+        "fontFamilies": [
+          "Bricolage Grotesque"
+        ],
+        "fontSizes": "20",
+        "fontWeights": "600",
+        "lineHeights": "1.2"
+      },
+      "$type": "typography",
+      "$description": ""
+    },
+    "H4": {
+      "$value": {
+        "fontFamilies": [
+          "Bricolage Grotesque"
+        ],
+        "fontSizes": "24",
+        "fontWeights": "600",
+        "lineHeights": "1.2"
+      },
+      "$type": "typography",
+      "$description": ""
+    },
+    "H1": {
+      "$value": {
+        "fontFamilies": [
+          "Bricolage Grotesque"
+        ],
+        "fontSizes": "48",
+        "fontWeights": "700",
+        "lineHeights": "1.2"
+      },
+      "$type": "typography",
+      "$description": ""
+    },
+    "H3": {
+      "$value": {
+        "fontFamilies": [
+          "Bricolage Grotesque"
+        ],
+        "fontSizes": "32",
+        "fontWeights": "700",
+        "lineHeights": "1.2"
+      },
+      "$type": "typography",
+      "$description": ""
+    },
+    "H2": {
+      "$value": {
+        "fontFamilies": [
+          "Bricolage Grotesque"
+        ],
+        "fontSizes": "40",
+        "fontWeights": "700",
+        "lineHeights": "1.2"
+      },
+      "$type": "typography",
+      "$description": ""
+    }
+  }
+}
