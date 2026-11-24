@@ -1,16 +1,45 @@
-@theme inline {
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+:root {
+  --mgh-font-heading: "Bricolage Grotesque", sans-serif;
+  --mgh-font-body: "IBM Plex Sans", sans-serif;
 
-  --color-background: var(--color-neutral-darker);
-  --color-surface: var(--color-neutral-dark);
-  --color-foreground: var(--color-neutral-light);
-  --color-muted-foreground: var(--color-neutral-gray);
-  --color-border: var(--color-neutral-gray);
+  --mgh-primary-main: oklch(85.08% 0.1439 170.23); /* #52ecc0 */
+  --mgh-primary-hover: oklch(89.45% 0.1289 172.34); /* #74f8d3 */
+  --mgh-primary-pressed: oklch(71.98% 0.1287 169.29); /* #36be97 */
+  --mgh-primary-muted: oklch(48.82% 0.0773 171.05); /* #286e5a */
+  --mgh-bookmark-watching: oklch(85.08% 0.1439 170.23); /* #52ecc0 */
+  --mgh-bookmark-completed: oklch(78.98% 0.1854 141.7); /* #6dd761 */
+  --mgh-bookmark-paused: oklch(67% 0.1022 210.18); /* #33a6b8 */
+  --mgh-bookmark-planned: oklch(64.34% 0 0); /* #8d8d8d */
+  --mgh-bookmark-dropped: oklch(69.36% 0.1693 30.87); /* #f36d58 */
+  --mgh-neutral-light: oklch(95.51% 0 0); /* #f0f0f0 */
+  --mgh-neutral-gray: oklch(64.34% 0 0); /* #8d8d8d */
+  --mgh-neutral-dark: oklch(21.78% 0 0); /* #1a1a1a */
+  --mgh-neutral-darker: oklch(13.44% 0 0); /* #080808 */
+  --mgh-neutral-gold: oklch(87.32% 0.1696 95.23); /* #f8d32d */
+}
 
-  --color-primary: var(--color-primary-main);
-  --color-primary-foreground: var(--color-neutral-darker);
-  --color-ring: var(--color-primary-main);
+@theme {
+  /* ————— Fonts ————— */
+  --font-heading: var(--mgh-font-heading), ui-sans-serif, system-ui;
+  --font-body: var(--mgh-font-body), ui-sans-serif, system-ui;
 
-  --color-rating: var(--color-other-gold);
+  /* ————— Colors ————— */
+  --color-background: var(--mgh-neutral-darker);
+  --color-card: var(--mgh-neutral-dark);
+  --color-accent: var(--mgh-primary-main);
+  --color-hover: var(--mgh-primary-hover);
+  --color-pressed: var(--mgh-primary-pressed);
+
+  --color-foreground: var(--mgh-neutral-light);
+  --color-muted: var(--mgh-neutral-gray);
+
+  --color-border: var(--mgh-primary-muted);
+  --color-ring: var(--mgh-primary-main);
+
+  /* ————— Borders ————— */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-bs: 8px;
+  --radius-lg: 12px;
+  --radius-x-lg: 20px;
 }
