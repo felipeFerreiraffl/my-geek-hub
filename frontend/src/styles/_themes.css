@@ -27,6 +27,7 @@
   --color-background: var(--mgh-neutral-darker);
   --color-card: var(--mgh-neutral-dark);
   --color-accent: var(--mgh-primary-main);
+  --color-accent-foreground: var(--mgh-neutral-darker);
   --color-hover: var(--mgh-primary-hover);
   --color-pressed: var(--mgh-primary-pressed);
 
@@ -42,4 +43,4 @@
   --radius-bs: 8px;
   --radius-lg: 12px;
   --radius-x-lg: 20px;
-}
+}   
