@@ -1,0 +1,23 @@
+:root {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: none;
+    outline: none;
+    border: none;
+    list-style: none;
+    text-decoration: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    position: relative;
+    width: 100dvw;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
