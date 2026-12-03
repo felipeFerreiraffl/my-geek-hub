@@ -24,11 +24,11 @@ const BUTTON_VARIANTS: Record<ButtonVariant, ButtonStyle> = {
 };
 
 interface ButtonProps extends ComponentProps<"button"> {
-  variant: ButtonVariant;
+  variant?: ButtonVariant;
   label: string;
 }
 
-export default function Button({ label, variant, className, ...props }: ButtonProps) {
+export default function Button({ label, variant = "default", className, ...props }: ButtonProps) {
   const corners: { key: string; className: string }[] = [
     {
       key: "top-left",
