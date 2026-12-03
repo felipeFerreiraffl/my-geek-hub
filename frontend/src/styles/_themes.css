@@ -19,9 +19,12 @@
 }
 
 @theme {
-  /* ————— Fonts ————— */
+  /* ————— Fonts & Texts ————— */
   --font-heading: var(--mgh-font-heading), ui-sans-serif, system-ui;
   --font-body: var(--mgh-font-body), ui-sans-serif, system-ui;
+
+  --leading-heading: 1.2;
+  --leading-body: 1.5;
 
   /* ————— Colors ————— */
   --color-background: var(--mgh-neutral-darker);
@@ -44,4 +47,4 @@
   --radius-bs: 8px;
   --radius-lg: 12px;
   --radius-x-lg: 20px;
-}   
+}
