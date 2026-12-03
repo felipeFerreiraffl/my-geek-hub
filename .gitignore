@@ -44,5 +44,5 @@ graphify-out/
 */yarn-error.log*
 */.pnpm-debug.log*
 */.vercel
-*/.tsbuildinfo
+*/*.tsbuildinfo
 */next-env.d.ts
