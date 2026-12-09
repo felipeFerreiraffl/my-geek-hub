@@ -1,3 +1,4 @@
 @import "tailwindcss";
 
-@import "./_themes.css" layer(theme);
+@import "./_themes.css";
+@import "./_utilities.css";

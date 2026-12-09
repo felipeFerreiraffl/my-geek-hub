@@ -1,0 +1,15 @@
+@utility border-x-thin {
+  border-width: 0.5px;
+}
+
+@utility border-thin {
+  border-width: 1px;
+}
+
+@utility border-regular {
+  border-width: 1.5px;
+}
+
+@utility border-bold {
+  border-width: 2px;
+}
