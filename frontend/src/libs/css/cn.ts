@@ -19,7 +19,7 @@ const twMerge = extendTailwindMerge({
       leading: ["heading", "body"],
     },
     classGroups: {
-      "border-w": ["border-x-thin", "border-thin", "border-regular", "border-bold"],
+      "border-w": ["border-xthin", "border-thin", "border-regular", "border-bold"],
     },
   },
 });

@@ -1,4 +1,5 @@
 @import "tailwindcss";
 
 @import "./_themes.css";
+@import "./_base.css";
 @import "./_utilities.css";
