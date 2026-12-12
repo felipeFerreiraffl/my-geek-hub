@@ -12,8 +12,9 @@ bookmarks/ratings as JSON.
 ## Status
 
 - **Backend:** actively developed — authentication, users, bookmarks, ratings,
-  and the anime proxy (Tenrai) are implemented; mangas and games are coming soon.
-- **Frontend:** just the default Next.js scaffold, no features built yet.
+  and the proxy for animes, mangas (Tenrai) and games (RAWG) are implemented.
+- **Frontend:** early development — design tokens, UI primitives and the auth
+  screen layout are in place; no backend integration yet.
 
 ## Architecture (short version)
 
@@ -65,5 +66,4 @@ npm run dev       # starts Next.js on http://localhost:3000
 | [CLAUDE.md](CLAUDE.md) | Project guide for AI coding agents |
 | [docs/](docs/) | Project overview, cross-app architecture, repo-wide conventions |
 | [docs/backend/](docs/backend/) | Backend architecture, conventions and stack |
-
-`docs/frontend/` will be added once the frontend has real structure to document.
+| [docs/frontend/](docs/frontend/) | Frontend architecture, conventions and stack |

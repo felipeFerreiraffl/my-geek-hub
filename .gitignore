@@ -10,6 +10,7 @@ node_modules/
 
 # Claude Code (local/personal settings — never shared, see docs)
 .claude/settings.local.json
+.mcp.json
 
 # GSD toolkit local state
 .claude/.gsd-staging/
