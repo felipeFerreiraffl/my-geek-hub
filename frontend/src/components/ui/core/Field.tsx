@@ -16,15 +16,18 @@ export default function Field({ label, id, type, ...props }: FieldProps) {
 
   return (
     <div className="flex flex-col gap-1 w-full">
-      <label htmlFor={id} className="font-body text-sm text-foreground">
+      <label htmlFor={id} className="font-body text-body-md text-foreground">
         {label}
       </label>
 
-      <div className="flex items-center h-10 px-3 bg-input border-[0.5px] border-border rounded-bs transition-colors duration-300 focus-within:border-accent">
+      <div
+        role="textbox"
+        aria-multiline
+        className="flex items-center h-10 px-3 bg-input border-xthin border-border rounded-bs transition-colors duration-300 group focus-within:border-accent">
         <input
           id={id}
           type={resolvedType}
-          className="size-full font-body text-sm text-foreground leading-normal focus:outline-none"
+          className="size-full font-body text-body-md text-foreground focus:outline-none"
           {...props}
         />
 

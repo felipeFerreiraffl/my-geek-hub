@@ -54,7 +54,7 @@ export default function Button({ label, variant = "default", className, ...props
   return (
     <button
       className={cn(
-        "group relative grid place-items-center bg-transparent py-1.5 px-6 border rounded-md transition-all duration-300 ease-in-out",
+        "group relative grid place-items-center bg-transparent py-1.5 px-6 border-thin rounded-md transition-all duration-300 ease-in-out",
         BUTTON_VARIANTS[variant].button,
         className,
       )}
@@ -73,7 +73,7 @@ export default function Button({ label, variant = "default", className, ...props
 
       <span
         className={cn(
-          "font-body text-sm text-accent-foreground font-medium uppercase transition-colors duration-300",
+          "font-body text-body-md text-accent-foreground font-medium uppercase transition-colors duration-300",
           BUTTON_VARIANTS[variant].label,
         )}>
         {label}
