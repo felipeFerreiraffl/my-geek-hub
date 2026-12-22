@@ -55,7 +55,9 @@ related to the change:
 | Repo-wide convention (language, git flow, branch naming, secrets) | `docs/convention.md` |
 | Project purpose/domain/scope | `docs/overview.md` |
 | Route list, request/response shape, DB columns, tests | No dedicated doc today (`api.md`, `database.md`, `testing.md` were removed). Don't recreate them unprompted — ask the user if the change seems to need one. |
-| Frontend code (routes, components, conventions) | None of the above yet — `frontend/` is an unbuilt scaffold. Don't invent frontend doc content ahead of real code; if the change is the *first* real frontend feature, flag that a frontend doc likely needs to be created and ask the user rather than drafting one from scratch. |
+| New/renamed folder or file role in `frontend/src/`, new route, screen or screen `helpers/` file role | `docs/frontend/architecture.md` |
+| New frontend dependency, npm script, or stack choice | `docs/frontend/stack.md` |
+| New frontend naming rule, file pattern, import/styling/helpers convention | `docs/frontend/convention.md` |
 
 A single change often maps to zero, one, or two docs — not all of them. If nothing in
 the map plausibly applies, that's a valid outcome (see Step 5).

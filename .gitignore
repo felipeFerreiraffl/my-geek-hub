@@ -8,16 +8,13 @@ node_modules/
 !.env.example
 */.vscode
 
-# Claude Code (local/personal settings — never shared, see docs)
-.claude/settings.local.json
+# Claude
+.claude/*
 .mcp.json
-
-# GSD toolkit local state
-.claude/.gsd-staging/
-.claude/.gsd-profile
-.claude/gsd-install-state.json
-.claude/gsd-file-manifest.json
-.claude/gsd-core/.gsd-runtime
+.claude/.gsd*
+.claude/gsd*
+.planning/
+!.claude/skills/
 
 # Graphify generated output
 graphify-out/
