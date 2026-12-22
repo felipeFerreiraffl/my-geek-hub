@@ -59,6 +59,10 @@ npm install
 npm run dev       # starts Next.js on http://localhost:3000
 ```
 
+## AI usage
+
+> AI is used in this project for learning, guiding and reviewing. Repetitive flows already known by me is also used with AI. Architecture, design and other decisions are mine. 
+
 ## Documentation
 
 | | |
