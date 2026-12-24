@@ -6,6 +6,23 @@ Explanation about the general conventions on the project, regardless of being ba
 
 All code, comments, commits and documentation are written in **English**, even if the discussion about the work happens in another language.
 
+## Comments
+
+Comments are few and short. A comment explains **why** something exists (a reason, a constraint, a workaround), never **what** the code does: the code already says that.
+
+- Default to no comment. Add one only when the reason isn't clear from the code.
+- One short line. No blocks describing params or behavior in the style of library docs.
+
+```ts
+// Bad: repeats the code
+// Updates the URL with the new phase
+window.history.replaceState(null, "", `?${params}`);
+
+// Good: explains the choice
+// Not router.replace: that would navigate, while this only syncs the URL
+window.history.replaceState(null, "", `?${params}`);
+```
+
 ## Version control
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org).

@@ -63,7 +63,7 @@ export default function Field({ type, ...props }: FieldProps) {
 | `constants/`, `libs/`, `styles/` | `camelCase`, the name of what it holds. | `icons.tsx`, `cn.ts`, `fonts.ts` |
 | `styles/` (CSS partials) | `_` + `camelCase`. | `_themes.css`, `_utilities.css` |
 | `types/` | `camelCase` + `.types.ts` suffix, or `.d.ts` for module declarations. | `general.types.ts`, `svgr.d.ts` |
-| `screens/<Screen>/helpers/` | Fixed name by role: `constants.ts`, `types.ts`, `utils.ts`, or `use<Part>.ts` for hooks. | `helpers/constants.ts`, `helpers/useAuthForm.ts` |
+| `screens/<Screen>/helpers/` | Fixed name by role: `constants.ts`, `types.ts`, `utils.ts`, or `use<Part>.ts` for hooks. | `helpers/constants.ts`, `helpers/useAuthSwitch.ts` |
 
 Folders outside `components/screens/` are lowercase, and so is `helpers/` inside a screen. Folders in `libs/` name the scope of the library (`libs/css/`).
 
@@ -101,12 +101,12 @@ The components of a screen (`index.tsx` and its aggregates) only hold **markup**
 | `helpers/constants.ts` | Fixed value (texts, field lists, options). | `AUTH_CONTENT` |
 | `helpers/types.ts` | Type or interface of the screen. | `AuthPhase`, `AuthContent` |
 | `helpers/utils.ts` | Pure function, with no React and no state. | `formatScore(score)` |
-| `helpers/use<Part>.ts` | State, effects and event handlers of one aggregate. | `useAuthForm()` for `AuthForm` |
+| `helpers/use<Part>.ts` | State, effects and event handlers of one aggregate. | `useAuthSwitch()` for `AuthSwitch` |
 
 Rules:
 
 - **Create a file only when it has content.** No empty `utils.ts` "for later".
-- **One hook per aggregate**, named after it (`AuthForm` → `useAuthForm`). The aggregate calls the hook and only renders what it returns. A small `useState` used by the markup only (e.g. a toggle) can stay in the component.
+- **One hook per aggregate**, named after it (`AuthSwitch` → `useAuthSwitch`). The aggregate calls the hook and only renders what it returns. A small `useState` used by the markup only (e.g. a toggle) can stay in the component.
 - **Promote on the second use.** When another screen needs a helper, move it to the global folder of its role (`constants/`, `types/`, `hooks/`) and import it with `@/`. Don't import one screen's helpers from another screen.
 - **Validation isn't a helper.** Schemas that describe a request or response come from `shared/` (`@shared/*`, alias still to be added in `frontend/tsconfig.json`).
 - A collection keyed by a union type is a `Record`, same as variants:
@@ -126,7 +126,7 @@ Rules:
 
 ### Server and Client Components
 
-Components are **Server Components** by default. Add `"use client"` only to the file that needs state, effects or events (e.g. `Field`, `AuthForm`), keeping it as low in the tree as possible. Helper hooks (`use<Part>.ts`) don't need the directive: they run inside the Client Component that calls them. The main component of a screen (`index.tsx`) stays a Server Component.
+Components are **Server Components** by default. Add `"use client"` only to the file that needs state, effects or events (e.g. `Field`, `AuthSwitch`), keeping it as low in the tree as possible. Helper hooks (`use<Part>.ts`) don't need the directive: they run inside the Client Component that calls them. The main component of a screen (`index.tsx`) stays a Server Component.
 
 ## Code patterns
 
@@ -150,6 +150,10 @@ Components are **Server Components** by default. Add `"use client"` only to the 
   ```
 
 - A new token or utility goes in `styles/_themes.css` or `styles/_utilities.css`. If it creates a new class name (a text size, a radius, a border width), add it to `extendTailwindMerge` in `libs/css/cn.ts` too, or `cn()` won't solve its conflicts correctly.
+
+### Animations
+
+`app/layout.tsx` loads Motion with `LazyMotion` (`domMax`, `strict`). Use the `m` components from `motion/react-m` (`<m.div>`), never `motion.div`: in `strict` mode it throws, since it would load the whole bundle.
 
 ### Icons
 

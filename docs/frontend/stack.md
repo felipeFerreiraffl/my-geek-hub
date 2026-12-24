@@ -28,7 +28,7 @@ Explanation of the libraries and tools used by the frontend. Exact versions are 
 |---|---|
 | `@phosphor-icons/react` | Icon set, mapped in `constants/icons.tsx`. |
 | `@svgr/webpack` | Imports `.svg` files as React components (typed in `types/svgr.d.ts`). |
-| `motion` | Animations. |
+| `motion` | Animations, loaded on demand with `LazyMotion` in `app/layout.tsx`. |
 
 ## Tooling
 

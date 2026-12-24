@@ -36,11 +36,11 @@ app/
 ├── (auth)/             Route group: organizes routes without changing the URL
 │   └── auth/
 │       └── page.tsx    /auth
-├── layout.tsx          Root layout: fonts, global styles and <main>
+├── layout.tsx          Root layout: fonts, global styles, <main> and the Motion setup
 └── page.tsx            /
 ```
 
-A page is **thin**: it only imports its screen from `components/screens/` and renders it. The logic, layout and content of the screen live outside `app/`.
+A page is **thin**: it only imports its screen from `components/screens/` and renders it, passing route data (e.g. `searchParams`) as props. The logic, layout and content of the screen live outside `app/`.
 
 ```tsx
 import AuthScreen from "@/components/screens/Auth";
@@ -69,10 +69,15 @@ A screen can be a single file or a folder:
   ```txt
   screens/Auth/
   ├── index.tsx           AuthScreen: the main component
-  ├── AuthForm.tsx        Aggregate: login/register form (Client Component)
+  ├── AuthSwitch.tsx      Aggregate: phase state and the two animated slots (Client Component)
+  ├── AuthCard.tsx        Aggregate: card that resizes and fades its content between phases
+  ├── AuthForm.tsx        Aggregate: login/register form
+  ├── AuthCta.tsx         Aggregate: call to switch phase
   └── helpers/            Non-visual code used only by this screen
-      ├── constants.ts    AUTH_CONTENT: texts and fields of each phase
-      └── types.ts        AuthPhase, AuthContent
+      ├── constants.ts    AUTH_CONTENT, card styles and transition timings
+      ├── types.ts        AuthPhase, AuthContent, AuthCardVariant
+      ├── utils.ts        parseAuthPhase: reads ?method
+      └── useAuthSwitch.ts  Phase state and URL sync
   ```
 
 - **Screen without aggregates** → a single file, without a folder (e.g. `screens/Home.tsx`). If it needs helpers, it becomes a folder (`Home/index.tsx` + `Home/helpers/`).
@@ -88,7 +93,7 @@ Everything a screen needs that **isn't markup** lives in its `helpers/` folder, 
 | `constants.ts` | Fixed values: static content, texts, field lists (`AUTH_CONTENT`). |
 | `types.ts` | Types and interfaces used by the screen and its helpers (`AuthPhase`, `AuthContent`). |
 | `utils.ts` | Pure functions: no React, no state (formatting, mapping, building values). |
-| `use<Part>.ts` | Custom hooks with the state and events of one aggregate (e.g. `useAuthForm.ts` for `AuthForm`). |
+| `use<Part>.ts` | Custom hooks with the state and events of one aggregate (e.g. `useAuthSwitch.ts` for `AuthSwitch`). |
 
 **Why co-located?** The helpers of a screen only make sense for that screen. Keeping them next to it means a screen can be moved or deleted as one folder, and nothing global grows with one-off code.
 
