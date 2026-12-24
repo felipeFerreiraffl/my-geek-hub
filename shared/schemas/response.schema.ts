@@ -1,7 +1,12 @@
 import { z } from "zod";
 
 // Machine-readable reasons the client can branch on (e.g. refresh on TOKEN_EXPIRED)
-export const ApiErrorCodeSchema = z.enum(["TOKEN_EXPIRED", "TOKEN_INVALID"]);
+export const ApiErrorCodeSchema = z.enum([
+  "TOKEN_EXPIRED",
+  "TOKEN_INVALID",
+  "EMAIL_TAKEN",
+  "USERNAME_TAKEN",
+]);
 export type ApiErrorCode = z.infer<typeof ApiErrorCodeSchema>;
 
 export const apiResponse = <T extends z.ZodType>(dataSchema: T) =>

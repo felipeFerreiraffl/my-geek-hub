@@ -64,30 +64,18 @@ export const createUser = asyncFn<{}, {}, UserBodyReq>(async (req, res, next) =>
     return next({ status: 400 });
   }
 
-  const existingUser = await UserService.findUserByEmail(email);
-  if (existingUser) {
-    databaseLogger.error("User already exists");
-    return next({ status: 409 });
-  }
-
-  const randomizeUserSuffix = Math.floor(Math.random() * (99999 - 10000));
   const hashedPassword = await hashPassword(password);
 
-  const userReq: User = {
-    id: crypto.randomUUID(),
-    username: username ?? `geek_${randomizeUserSuffix}`,
+  const newUser = await UserService.createUser({
+    username,
     email,
     password: hashedPassword,
     role: role ?? "USER",
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  };
-
-  const newUser = await UserService.createUser(userReq);
+  });
 
   const { password: _, ...userWithoutPassword } = newUser;
 
-  databaseLogger.info(`User ${newUser.id} created`, newUser);
+  databaseLogger.info(`User ${newUser.id} created`, userWithoutPassword);
   successRes(res, 201, userWithoutPassword);
 });
 
@@ -110,14 +98,6 @@ export const updateUser = asyncFn<UserParams, {}, UserUpdateReq>(async (req, res
   if (!existingUser) {
     databaseLogger.error("User not found");
     return next({ status: 404 });
-  }
-
-  if (otherFields.email) {
-    const emailOwner = await UserService.findUserByEmail(otherFields.email);
-    if (emailOwner && emailOwner.id !== id) {
-      databaseLogger.error("Email already in use");
-      return next({ status: 409 });
-    }
   }
 
   const fieldsToUpdate: Partial<User> = {
@@ -161,14 +141,6 @@ export const updateMe = asyncFn<{}, {}, UserUpdateReq>(async (req, res, next) =>
   if (role) {
     databaseLogger.error("Cannot change your own role");
     return next({ status: 403 });
-  }
-
-  if (otherFields.email) {
-    const emailOwner = await UserService.findUserByEmail(otherFields.email);
-    if (emailOwner && emailOwner.id !== id) {
-      databaseLogger.error("Email already in use");
-      return next({ status: 409 });
-    }
   }
 
   const fieldsToUpdate: Partial<User> = {

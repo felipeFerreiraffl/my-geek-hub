@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import { NextFunction, Request, Response } from "express";
+import { toConflictError } from "./dbError.js";
 import { logger } from "./logger.js";
 
 export const middlewareFn =
@@ -16,6 +17,13 @@ export const asyncFn =
   ) =>
   (req: Request<P, ResB, ReqB, Q>, res: Response, next: NextFunction) => {
     fn(req, res, next).catch((error: unknown) => {
+      // Checked before logging: the query error carries its params (e.g. password hash)
+      const conflict = toConflictError(error);
+      if (conflict) {
+        logger.warn("Unique constraint violated", conflict.code);
+        return next(conflict);
+      }
+
       logger.error("", error);
       next(error);
     });

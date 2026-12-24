@@ -1,21 +1,21 @@
 import * as AuthService from "./auth.service.js";
 import { REFRESH_COOKIE_NAME, refreshCookieOptions } from "@/config/cookie.js";
 import { toAuthError } from "@/libs/jwt.js";
-import { UserBodyReq } from "@/types/db.types.js";
 import { authLogger } from "@/utils/logger.js";
 import { successRes } from "@/utils/messages.js";
 import { asyncFn } from "@/utils/serverFn.js";
+import { Login, Register } from "@shared/schemas/auth.schema.js";
 import { errors } from "jose";
 
-export const signIn = asyncFn<{}, {}, UserBodyReq>(async (req, res, next) => {
-  const { email, password } = req.body;
+export const signIn = asyncFn<{}, {}, Login>(async (req, res, next) => {
+  const { identifier, password } = req.body;
 
-  if (!email || !password) {
-    authLogger.error("Email and password required");
+  if (!identifier || !password) {
+    authLogger.error("Email or username and password are required");
     return next({ status: 400 });
   }
 
-  const authenticated = await AuthService.login(email, password);
+  const authenticated = await AuthService.login(identifier, password);
 
   if (!authenticated) {
     authLogger.error("Could not find user with the credentials");
@@ -24,7 +24,7 @@ export const signIn = asyncFn<{}, {}, UserBodyReq>(async (req, res, next) => {
 
   const { password: _, ...userWithoutPassword } = authenticated.user;
 
-  authLogger.info(`User ${authenticated.user.username} authenticated`, authenticated.user);
+  authLogger.info(`User ${authenticated.user.username} authenticated`, userWithoutPassword);
   res.cookie(REFRESH_COOKIE_NAME, authenticated.refreshToken, refreshCookieOptions);
   successRes(res, 200, {
     user: userWithoutPassword,
@@ -32,7 +32,7 @@ export const signIn = asyncFn<{}, {}, UserBodyReq>(async (req, res, next) => {
   });
 });
 
-export const signUp = asyncFn<{}, {}, UserBodyReq>(async (req, res, next) => {
+export const signUp = asyncFn<{}, {}, Register>(async (req, res, next) => {
   const { username, email, password } = req.body;
 
   if (!email || !password) {
@@ -41,11 +41,6 @@ export const signUp = asyncFn<{}, {}, UserBodyReq>(async (req, res, next) => {
   }
 
   const result = await AuthService.register(email, password, username);
-
-  if (!result) {
-    authLogger.error("Email already exists");
-    return next({ status: 409 });
-  }
 
   const { password: _, ...userWithoutPassword } = result.newUser;
 

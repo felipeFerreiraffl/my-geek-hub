@@ -1,4 +1,5 @@
 import { bookmarks, ratings, refreshTokens, users } from "@/db/drizzle/index.js";
+import { Register } from "@shared/schemas/auth.schema.js";
 import { UserUpdate } from "@shared/schemas/user.schema.js";
 import { InferInsertModel, InferSelectModel } from "drizzle-orm";
 
@@ -14,13 +15,9 @@ export type NewRating = InferInsertModel<typeof ratings>;
 export type RefreshToken = InferSelectModel<typeof refreshTokens>;
 export type NewRefreshToken = InferInsertModel<typeof refreshTokens>;
 
-export interface UserBodyReq {
-  email: string;
-  password: string;
-
-  username?: string;
+export type UserBodyReq = Register & {
   role?: "ADMIN" | "USER";
-}
+};
 
 export type UserUpdateReq = UserUpdate & {
   role?: "ADMIN" | "USER";

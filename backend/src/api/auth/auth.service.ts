@@ -1,3 +1,4 @@
+import * as UserService from "@/api/users/users.service.js";
 import { db } from "@/config/db.js";
 import { REFRESH_EXPIRED_TIME } from "@/constants/numbers.js";
 import { users as usersTable, refreshTokens as refreshTokensTable } from "@/db/drizzle/index.js";
@@ -5,7 +6,7 @@ import { createAccessToken, createRefreshToken, verifyRefreshToken } from "@/lib
 import { RefreshToken, User } from "@/types/db.types.js";
 import { hashPassword } from "@/utils/serverFn.js";
 import bcrypt from "bcryptjs";
-import { and, eq, lt } from "drizzle-orm";
+import { and, eq, lt, sql } from "drizzle-orm";
 import { decodeJwt } from "jose";
 
 const issueTokens = async (user: Pick<User, "id" | "role">) => {
@@ -46,8 +47,13 @@ const findStoredToken = async (userId: string, refreshToken: string) => {
   return null;
 };
 
-export const login = async (email: string, password: string) => {
-  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, email));
+export const login = async (identifier: string, password: string) => {
+  // Usernames can't contain "@"; emails are stored in lowercase
+  const normalized = identifier.toLowerCase();
+  const matchesIdentifier = identifier.includes("@")
+    ? eq(usersTable.email, normalized)
+    : eq(sql`lower(${usersTable.username})`, normalized);
+  const [user] = await db.select().from(usersTable).where(matchesIdentifier);
 
   if (!user) return null;
 
@@ -60,24 +66,11 @@ export const login = async (email: string, password: string) => {
 };
 
 export const register = async (email: string, password: string, username?: string) => {
-  const [existingUser] = await db.select().from(usersTable).where(eq(usersTable.email, email));
-
-  if (existingUser) return null;
-
-  const randomizeUserSuffix = Math.floor(Math.random() * (99999 - 10000));
-  const hashedPassword = await hashPassword(password);
-
-  const user: User = {
-    id: crypto.randomUUID(),
-    username: username ?? `geek_${randomizeUserSuffix}`,
+  const newUser = await UserService.createUser({
+    username,
     email,
-    password: hashedPassword,
-    role: "USER",
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  };
-
-  const [newUser] = await db.insert(usersTable).values(user).returning();
+    password: await hashPassword(password),
+  });
 
   const { accessToken, refreshToken } = await issueTokens(newUser);
 
