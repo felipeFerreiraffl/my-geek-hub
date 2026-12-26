@@ -12,7 +12,7 @@ import {
   TenraiReviewUserSchema,
   TenraiSimplePaginationSchema,
   TenraiTitleSchema,
-} from "./common.schema.js";
+} from "./common.schema";
 
 // GET /manga/:id, /random/manga, items of /manga and /top/manga
 export const MangaSchema = z.object({

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { emailSchema, passwordSchema, usernameSchema, UserSchema } from "./user.schema.js";
+import { emailSchema, passwordSchema, usernameSchema, UserSchema } from "./user.schema";
 
 // Login
 export const LoginSchema = z.object({

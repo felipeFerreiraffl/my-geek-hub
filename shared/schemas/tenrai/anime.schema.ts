@@ -7,7 +7,7 @@ import {
   TenraiRelationSchema,
   TenraiResourceSchema,
   TenraiTitleSchema,
-} from "./common.schema.js";
+} from "./common.schema";
 
 export const AnimeTrailerSchema = z.object({
   youtube_id: z.string().nullable(),

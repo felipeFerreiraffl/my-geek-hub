@@ -9,7 +9,7 @@ import {
   RawgStoreSchema,
   RawgTagSchema,
   rawgListResponse,
-} from "./common.schema.js";
+} from "./common.schema";
 
 export const EsrbRatingSlugSchema = z.enum([
   "everyone",

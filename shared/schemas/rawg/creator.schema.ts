@@ -4,8 +4,8 @@ import {
   RawgRatingSchema,
   RawgRefSchema,
   rawgListResponse,
-} from "./common.schema.js";
-import { GameSchema } from "./game.schema.js";
+} from "./common.schema";
+import { GameSchema } from "./game.schema";
 
 // GET /creator-roles
 export const CreatorRoleSchema = RawgRefSchema;
