@@ -59,6 +59,10 @@
   --color-border: var(--mgh-primary-muted);
   --color-ring: var(--mgh-primary-main);
 
+  --color-success: var(--mgh-bookmark-completed);
+  --color-warning: var(--mgh-bookmark-gold);
+  --color-error: var(--mgh-bookmark-dropped);
+
   /* ————— Borders ————— */
   --radius-sm: 2px;
   --radius-md: 4px;
