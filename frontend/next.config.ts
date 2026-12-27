@@ -6,6 +6,10 @@ if (!MGH_API_URL) throw new Error("MGH_API_URL is required");
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   turbopack: {
     root: path.resolve(__dirname, ".."),
   },
