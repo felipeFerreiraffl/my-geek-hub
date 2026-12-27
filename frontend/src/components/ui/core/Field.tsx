@@ -1,14 +1,17 @@
 "use client";
 
-import { ComponentProps, useState } from "react";
+import { ComponentProps, useId, useState } from "react";
 import Icon from "./Icon";
 import { ICONS } from "@/constants/icons";
+import { FieldError } from "@/types/general.types";
+import { cn } from "@/libs/css/cn";
 
 interface FieldProps extends ComponentProps<"input"> {
   label?: string;
+  error?: FieldError;
 }
 
-export default function Field({ label, id, type, ...props }: FieldProps) {
+export default function Field({ label, id, type, error, ...props }: FieldProps) {
   const [pwdShow, setPwdShow] = useState(false);
 
   const isFieldPwd = type === "password";
@@ -23,16 +26,27 @@ export default function Field({ label, id, type, ...props }: FieldProps) {
       <div
         role="textbox"
         aria-multiline
-        className="flex items-center h-10 px-3 bg-input border-xthin border-border rounded-bs transition-colors duration-300 group focus-within:border-accent">
+        className={cn(
+          "flex items-center h-10 px-3 bg-input border-xthin border-border rounded-bs transition-colors duration-300 group",
+          error
+            ? "border-error/80 focus-within:border-error"
+            : "border-border focus-within:border-accent",
+        )}>
         <input
           id={id}
           type={resolvedType}
           className="size-full font-body text-body-md text-foreground focus:outline-none"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? error.id : undefined}
           {...props}
         />
 
         {isFieldPwd ? (
-          <button tabIndex={-1} onClick={() => setPwdShow(!pwdShow)}>
+          <button
+            tabIndex={-1}
+            type="button"
+            aria-label={`${pwdShow ? "Hide" : "Show"} password`}
+            onClick={() => setPwdShow(!pwdShow)}>
             <Icon
               icon={pwdShow ? ICONS.status.visible.false : ICONS.status.visible.true}
               className="text-foreground"
@@ -40,6 +54,12 @@ export default function Field({ label, id, type, ...props }: FieldProps) {
           </button>
         ) : undefined}
       </div>
+
+      {error && (
+        <span id={error.id} className="text-body-md text-error">
+          {error.message}
+        </span>
+      )}
     </div>
   );
 }
