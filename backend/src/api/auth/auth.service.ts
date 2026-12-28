@@ -1,19 +1,24 @@
 import * as UserService from "@/api/users/users.service.js";
 import { db } from "@/config/db.js";
 import { REFRESH_EXPIRED_TIME } from "@/constants/numbers.js";
-import { users as usersTable, refreshTokens as refreshTokensTable } from "@/db/drizzle/index.js";
-import { createAccessToken, createRefreshToken, verifyRefreshToken } from "@/libs/jwt.js";
+import { refreshTokens as refreshTokensTable, users as usersTable } from "@/db/drizzle/index.js";
+import {
+  createAccessToken,
+  createRefreshToken,
+  hashToken,
+  verifyRefreshToken,
+} from "@/libs/jwt.js";
 import { RefreshToken, User } from "@/types/db.types.js";
 import { hashPassword } from "@/utils/serverFn.js";
 import bcrypt from "bcryptjs";
 import { and, eq, lt, sql } from "drizzle-orm";
-import { decodeJwt } from "jose";
 
 const issueTokens = async (user: Pick<User, "id" | "role">) => {
   const accessToken = await createAccessToken(user.id, user.role);
   const refreshToken = await createRefreshToken(user.id);
 
-  const tokenHash = await bcrypt.hash(refreshToken, 10);
+  // Leitura direta do mesmo token com hash
+  const tokenHash = hashToken(refreshToken);
   const refreshTokenVal: RefreshToken = {
     id: crypto.randomUUID(),
     userId: user.id,
@@ -33,18 +38,13 @@ const issueTokens = async (user: Pick<User, "id" | "role">) => {
   return { accessToken, refreshToken };
 };
 
-const findStoredToken = async (userId: string, refreshToken: string) => {
-  const storedTokens = await db
-    .select()
-    .from(refreshTokensTable)
-    .where(eq(refreshTokensTable.userId, userId));
+const consumeToken = async (refreshToken: string) => {
+  const [stored] = await db
+    .delete(refreshTokensTable)
+    .where(eq(refreshTokensTable.tokenHash, hashToken(refreshToken)))
+    .returning();
 
-  for (const stored of storedTokens) {
-    const matches = await bcrypt.compare(refreshToken, stored.tokenHash);
-    if (matches) return stored;
-  }
-
-  return null;
+  return stored ?? null;
 };
 
 export const login = async (identifier: string, password: string) => {
@@ -79,14 +79,10 @@ export const register = async (email: string, password: string, username?: strin
 
 export const refresh = async (refreshToken: string) => {
   const payload = await verifyRefreshToken(refreshToken);
-  if (!payload || !payload.sub) return null;
+  if (!payload.sub) return null;
 
-  const matchedToken = await findStoredToken(payload.sub, refreshToken);
-
-  if (!matchedToken) return null;
-  if (matchedToken.expiresAt < new Date()) return null;
-
-  await db.delete(refreshTokensTable).where(eq(refreshTokensTable.id, matchedToken.id));
+  const stored = await consumeToken(refreshToken);
+  if (!stored || stored.expiresAt < new Date()) return null;
 
   const [user] = await db.select().from(usersTable).where(eq(usersTable.id, payload.sub));
 
@@ -98,19 +94,5 @@ export const refresh = async (refreshToken: string) => {
 };
 
 export const logout = async (refreshToken: string): Promise<void> => {
-  // Decoded, not verified: an expired token must still end its session, and only
-  // the holder of the exact token can match its stored hash
-  let userId: string | undefined;
-  try {
-    userId = decodeJwt(refreshToken).sub;
-  } catch {
-    return;
-  }
-
-  if (!userId) return;
-
-  const matchedToken = await findStoredToken(userId, refreshToken);
-  if (!matchedToken) return;
-
-  await db.delete(refreshTokensTable).where(eq(refreshTokensTable.id, matchedToken.id));
+  await consumeToken(refreshToken);
 };

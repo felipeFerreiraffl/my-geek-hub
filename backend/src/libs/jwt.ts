@@ -7,6 +7,7 @@ import {
 import { JWTAuthPayload } from "@/types/auth.types.js";
 import { ApiErrorCode } from "@shared/schemas/response.schema.js";
 import { errors, jwtVerify, SignJWT } from "jose";
+import { createHash } from "node:crypto";
 
 interface SignTokenProps {
   payload: JWTAuthPayload;
@@ -23,6 +24,8 @@ const encoder = new TextEncoder();
 
 export const accessSecret = encoder.encode(JWT_ACCESS_SECRET);
 export const refreshSecret = encoder.encode(JWT_REFRESH_SECRET);
+
+export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
 export const signToken = async ({
   payload,
@@ -71,6 +74,7 @@ export const createAccessToken = async (userId: string, role: "ADMIN" | "USER") 
 export const createRefreshToken = async (userId: string) => {
   const minPayload = {
     sub: userId,
+    jti: crypto.randomUUID(),
   };
 
   return signToken({
