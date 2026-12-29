@@ -1,3 +1,4 @@
+import Providers from "@/libs/query/Providers";
 import { bricolageGrotesque, ibmPlexSans } from "@/styles/fonts";
 import "@/styles/globals.css";
 import { domMax, LazyMotion, MotionConfig } from "motion/react";
@@ -10,10 +11,11 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
     <html>
       <body className={`${fonts.bricolageGrotesque.className} ${fonts.ibmPlexSans.className}`}>
         <main>
-          {/* strict: a full `motion` component here would load the whole bundle and skip LazyMotion */}
-          <LazyMotion features={domMax} strict>
-            <MotionConfig reducedMotion="user">{children}</MotionConfig>
-          </LazyMotion>
+          <Providers>
+            <LazyMotion features={domMax} strict>
+              <MotionConfig reducedMotion="user">{children}</MotionConfig>
+            </LazyMotion>
+          </Providers>
         </main>
       </body>
     </html>
