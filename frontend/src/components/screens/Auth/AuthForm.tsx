@@ -46,6 +46,7 @@ export default function AuthForm({ phase }: AuthFormProps) {
         variant="secondary"
         label={content.action}
         form={phase === "login" ? "loginForm" : "registerForm"}
+        disabled={phase === "login" && isPending}
       />
     </>
   );
