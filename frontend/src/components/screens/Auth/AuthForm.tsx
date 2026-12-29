@@ -1,6 +1,7 @@
 import Button from "@/components/ui/core/Button";
 import Field from "@/components/ui/core/Field";
-import { AUTH_CONTENT } from "./helpers/constants";
+import { useLogin } from "@/hooks/queries/auth";
+import { AUTH_CONTENT, LOGIN_FIELDS, REGISTER_FIELDS } from "./helpers/constants";
 import { AuthPhase } from "./helpers/types";
 
 interface AuthFormProps {
@@ -8,6 +9,7 @@ interface AuthFormProps {
 }
 
 export default function AuthForm({ phase }: AuthFormProps) {
+  const { onSubmit, register, errors, isPending } = useLogin();
   const content = AUTH_CONTENT[phase];
 
   return (
@@ -19,13 +21,32 @@ export default function AuthForm({ phase }: AuthFormProps) {
         <p className="font-body leading-body text-muted">{content.description}</p>
       </div>
 
-      <div className="w-full flex flex-col gap-5">
-        {content.fields.map((field) => (
-          <Field key={field.input.id} label={field.label} {...field.input} />
-        ))}
-      </div>
+      {phase === "login" ? (
+        <form id="loginForm" onSubmit={onSubmit} noValidate className="w-full flex flex-col gap-5">
+          {LOGIN_FIELDS.map((field) => (
+            <Field
+              key={field.input?.id}
+              label={field.label}
+              {...field.input}
+              {...register(field.name)}
+              error={errors[field.name]?.message}
+            />
+          ))}
+        </form>
+      ) : (
+        <form id="registerForm" className="w-full flex flex-col gap-5">
+          {REGISTER_FIELDS.map((field) => (
+            <Field key={field.input?.id} name={field.name} label={field.label} {...field.input} />
+          ))}
+        </form>
+      )}
 
-      <Button label={content.action} />
+      <Button
+        type="submit"
+        variant="secondary"
+        label={content.action}
+        form={phase === "login" ? "loginForm" : "registerForm"}
+      />
     </>
   );
 }
