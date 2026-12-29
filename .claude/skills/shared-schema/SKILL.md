@@ -133,7 +133,7 @@ the next. Pieces used by several groups come first, in their own group.
 
 ```ts
 import { z } from "zod";
-import { emailSchema, passwordSchema, usernameSchema } from "./user.schema.js";
+import { emailSchema, passwordSchema, usernameSchema } from "./user.schema";
 
 // Login
 export const LoginSchema = z.object({
@@ -163,8 +163,9 @@ Don't add group comments to a file with a single group.
   `transform()`.
 - The inferred type has the schema's name without `Schema`.
 - Reuse existing primitives instead of repeating a rule.
-- Imports between shared files are relative with `.js` (`./user.schema.js`). Nothing in
-  `shared/` imports from `backend/`, `frontend/` or Drizzle.
+- Imports between shared files are relative and without extension (`./user.schema`):
+  Turbopack doesn't resolve `.js` to a `.ts` file. Nothing in `shared/` imports from
+  `backend/`, `frontend/` or Drizzle.
 - No barrel files, no new dependencies.
 - Don't wrap entities in the `{ success, status, message, data }` envelope; consumers use
   `apiResponse(...)` from `response.schema.ts`.
