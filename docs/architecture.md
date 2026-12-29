@@ -16,7 +16,7 @@ my-geek-hub/
 
 - `backend/` → Express REST API with TypeScript.
 - `frontend/` → Next.js app.
-- `shared/` → Zod schemas and types used by both apps. `zod` is installed in the root `package.json` (the only root dependency), so both apps resolve the same copy. Not a workspace.
+- `shared/` → Zod schemas and types used by both apps. `zod` is installed in the root `package.json` (the only root dependency), so both apps resolve the same copy. Not a workspace. Its files import each other **without extension** (`./user.schema`): Turbopack doesn't resolve `.js` to a `.ts` file. The `turbopack.root` of the frontend is the repo root, so it can read this folder.
 - `.claude/` and `.planning/` → AI implementation to optimize the development process (see [AI in the project](#ai-in-the-project)).
 
 ## How they communicate
@@ -27,7 +27,7 @@ frontend (Next.js) ──HTTP/JSON──▶ backend (Express) ──▶ PostgreS
                                         └──proxy──▶ External APIs (Tenrai, RAWG)
 ```
 
-1. The **frontend** only talks to the **backend**, through REST requests with JSON.
+1. The **frontend** only talks to the **backend**, through REST requests with JSON. The browser calls `/api/*` on the frontend, which forwards it to the backend (`rewrites` in `next.config.ts`).
 2. The **backend** stores the user data (accounts, bookmarks, ratings) in **PostgreSQL**.
 3. To search animes, mangas and games, the backend works as a **reverse proxy**: it forwards the request to the external API and returns the answer to the frontend.
 
@@ -105,8 +105,9 @@ app/<route>/page.tsx → components/screens/<Screen> → components/ui/
 | `app/` | Routes, pages and layouts (Next.js conventions). |
 | `components/screens/` | One screen per page, mostly Server Components. Screen-only constants, types, utils and hooks live in its `helpers/` folder. |
 | `components/ui/core/` | Primitive components (`Button`, `Field`, `Icon`). |
-| `constants/` | Fixed values (icon map). |
-| `libs/` | Helpers for external libraries (`cn()`). |
+| `constants/` | Fixed values (icon map, API routes). |
+| `libs/` | Helpers for external libraries (`cn()`, TanStack Query client). |
+| `services/` | Requests to the backend, one object per topic, built on `fetchApi`. See [frontend/services.md](frontend/services.md). |
 | `styles/` | Tailwind theme, utilities and fonts. |
 | `types/` | Shared TypeScript types. |
 

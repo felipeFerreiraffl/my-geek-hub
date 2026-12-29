@@ -62,6 +62,7 @@ export default function Field({ type, ...props }: FieldProps) {
 | `components/` | `PascalCase`, same name as the component. | `Button.tsx`, `AuthForm.tsx` |
 | `constants/`, `libs/`, `styles/` | `camelCase`, the name of what it holds. | `icons.tsx`, `cn.ts`, `fonts.ts` |
 | `styles/` (CSS partials) | `_` + `camelCase`. | `_themes.css`, `_utilities.css` |
+| `services/` | Topic in `camelCase` + `.service.ts` suffix, exporting a `<topic>Service` object. | `auth.service.ts` (`authService`) |
 | `types/` | `camelCase` + `.types.ts` suffix, or `.d.ts` for module declarations. | `general.types.ts`, `svgr.d.ts` |
 | `screens/<Screen>/helpers/` | Fixed name by role: `constants.ts`, `types.ts`, `utils.ts`, or `use<Part>.ts` for hooks. | `helpers/constants.ts`, `helpers/useAuthSwitch.ts` |
 
@@ -108,7 +109,7 @@ Rules:
 - **Create a file only when it has content.** No empty `utils.ts` "for later".
 - **One hook per aggregate**, named after it (`AuthSwitch` → `useAuthSwitch`). The aggregate calls the hook and only renders what it returns. A small `useState` used by the markup only (e.g. a toggle) can stay in the component.
 - **Promote on the second use.** When another screen needs a helper, move it to the global folder of its role (`constants/`, `types/`, `hooks/`) and import it with `@/`. Don't import one screen's helpers from another screen.
-- **Validation isn't a helper.** Schemas that describe a request or response come from `shared/` (`@shared/*`, alias still to be added in `frontend/tsconfig.json`).
+- **Validation isn't a helper.** Schemas that describe a request or response come from `shared/` (`@shared/*`).
 - A collection keyed by a union type is a `Record`, same as variants:
 
   ```ts
@@ -135,6 +136,10 @@ Components are **Server Components** by default. Add `"use client"` only to the 
 - Use the `@/*` alias instead of relative paths: `@/components/ui/core/Button`. The only exception is a file in the **same component folder**, imported with `./`: an aggregate in its screen `index.tsx` (`./AuthForm`), a screen's helpers (`./helpers/constants`, or `./types` between helpers), or a sibling UI component (`./Icon` in `Field`). Never go up with `../`.
 - No file extension in the imports (the bundler resolves them).
 - Components use `export default`. Constants, helpers and types use named exports (`ICONS`, `cn`, `SVGIcon`).
+
+### Requests
+
+Every request to the backend is a function of a service, built with `fetchApi`. Services don't use TanStack Query: `useMutation` and `useQuery` stay in the hooks. Rules and reasons in [services.md](services.md).
 
 ### Styling
 
@@ -165,5 +170,6 @@ Use the `Icon` component with an icon from `ICONS` (`constants/icons.tsx`), neve
 
 ## Next reads
 
+- [services.md](services.md) — how the frontend calls the backend.
 - [architecture.md](architecture.md) — how the frontend is organized.
 - [stack.md](stack.md) — libraries and tools of the frontend.

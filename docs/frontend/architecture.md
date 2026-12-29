@@ -14,6 +14,7 @@ frontend/
 │   │       └── core/   Primitive components (Button, Field, Icon)
 │   ├── constants/      Fixed values used across the project
 │   ├── libs/           Helpers for external libraries
+│   ├── services/       Requests to the backend, one file per topic
 │   ├── styles/         Tailwind theme, utilities and fonts
 │   └── types/          General TypeScript types
 ├── next.config.ts
@@ -36,7 +37,7 @@ app/
 ├── (auth)/             Route group: organizes routes without changing the URL
 │   └── auth/
 │       └── page.tsx    /auth
-├── layout.tsx          Root layout: fonts, global styles, <main> and the Motion setup
+├── layout.tsx          Root layout: fonts, global styles, <main>, TanStack Query and Motion setup
 └── page.tsx            /
 ```
 
@@ -99,7 +100,7 @@ Everything a screen needs that **isn't markup** lives in its `helpers/` folder, 
 
 When a helper starts being used by a **second screen**, it moves out to the global folder of its role: `constants/`, `types/`, or `hooks/` (created when the first hook is promoted). A function that wraps an external library goes to `libs/` instead.
 
-Form validation doesn't live in `helpers/`: request and response schemas come from the root `shared/` folder (`@shared/*`), so the frontend and the backend validate the same contract. The `@shared/*` alias isn't set in `frontend/tsconfig.json` yet; add it with the first form that sends data to the backend.
+Form validation doesn't live in `helpers/`: request and response schemas come from the root `shared/` folder (`@shared/*`), so the frontend and the backend validate the same contract.
 
 #### `ui/`
 
@@ -115,9 +116,14 @@ The UI components of the project, reused across screens.
 
 ### `constants/`
 
-Fixed values used in more than one place, split by theme (values used by one screen only stay in its `helpers/constants.ts`). Today it has `icons.tsx`, the map of every icon used by the app (`ICONS`), grouped by category (`status`, `social`, etc).
+Fixed values used in more than one place, split by theme (values used by one screen only stay in its `helpers/constants.ts`).
 
-It's the only `.tsx` file expected here: Phosphor icons need JSX to set a fixed `weight` (`withWeight(GithubLogoIcon, "fill")`).
+| File | Content |
+|---|---|
+| `api.ts` | `API_BASE_PATH` and `ROUTES`, the backend paths grouped by topic. |
+| `icons.tsx` | `ICONS`, the map of every icon used by the app, grouped by category (`status`, `social`, etc). |
+
+`icons.tsx` is the only `.tsx` file expected here: Phosphor icons need JSX to set a fixed `weight` (`withWeight(GithubLogoIcon, "fill")`).
 
 ### `libs/`
 
@@ -126,6 +132,14 @@ Setup and helpers that are specific to an **external library**, split by scope i
 | File         | Content                                                                                                         |
 | ------------ | --------------------------------------------------------------------------------------------------------------- |
 | `css/cn.ts`  | `cn()`, which joins classes with `clsx` and solves conflicts with `tailwind-merge`, aware of the custom tokens. |
+| `query/getQueryClient.ts` | Creates the TanStack Query client: a new one per request on the server, a single one in the browser. Sets the default `staleTime` and `retry`. |
+| `query/Providers.tsx` | Client Component that provides the query client, used by `app/layout.tsx`. |
+
+### `services/`
+
+The requests to the backend. Each topic of the API has a `<topic>.service.ts` with a `<topic>Service` object, and all of them use `fetchApi` (`services/helpers/api.ts`). They don't depend on React or TanStack Query.
+
+Full explanation: [services.md](services.md).
 
 ### `styles/`
 
@@ -152,11 +166,12 @@ Components only use the semantic tokens (`bg-card`, `text-foreground`, `text-hea
 
 ### `types/`
 
-General TypeScript types of the project, split by theme: types used in more than one place (`general.types.ts`) and declarations for modules (`svgr.d.ts`, which types `.svg` imports as React components).
+General TypeScript types of the project, split by theme: types used in more than one place (`general.types.ts`) and declarations for modules (`svgr.d.ts`, which types `.svg` imports as React components, and `react-query.d.ts`, which sets the default error of TanStack Query).
 
 Types used by only one component (e.g. `ButtonProps`, `ButtonVariant`) don't live here: they stay in the component file. Types used only by one screen go to its `helpers/types.ts`.
 
 ## Next reads
 
+- [services.md](services.md) — how the frontend calls the backend.
 - [stack.md](stack.md) — libraries and tools of the frontend.
 - [convention.md](convention.md) — naming and how to create new files.

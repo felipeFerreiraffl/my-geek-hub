@@ -30,6 +30,13 @@ Explanation of the libraries and tools used by the frontend. Exact versions are 
 | `@svgr/webpack` | Imports `.svg` files as React components (typed in `types/svgr.d.ts`). |
 | `motion` | Animations, loaded on demand with `LazyMotion` in `app/layout.tsx`. |
 
+## Data
+
+| Library | Purpose |
+|---|---|
+| `@tanstack/react-query` (v5) | Loading, error and cache state of the requests, used in hooks. Set up in `libs/query/`. |
+| `zod` | Validates forms and backend answers with the `shared/` schemas. Installed at the repo root. |
+
 ## Tooling
 
 | Tool | Purpose |
@@ -45,7 +52,16 @@ npm run start   # run the production build
 npm run lint    # run ESLint
 ```
 
+## Environment variables
+
+Set in `frontend/.env`.
+
+| Variable | Description |
+|---|---|
+| `MGH_API_URL` | Backend URL, without `/api`. Required: `next.config.ts` throws without it. |
+
 ## Next reads
 
+- [services.md](services.md) — how the frontend calls the backend.
 - [architecture.md](architecture.md) — how the frontend is organized.
 - [convention.md](convention.md) — naming and how to create new files.
