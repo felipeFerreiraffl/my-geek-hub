@@ -35,18 +35,18 @@ my-geek-hub/
 
 ## Documentation map
 
-| Topic | Location |
-|---|---|
-| Project purpose & domain | [docs/overview.md](docs/overview.md) |
-| Cross-app architecture, proxy, AI tooling | [docs/architecture.md](docs/architecture.md) |
-| Repo-wide conventions (language, git, secrets) | [docs/convention.md](docs/convention.md) |
-| Backend folder structure & layering | [docs/backend/architecture.md](docs/backend/architecture.md) |
-| Backend naming, file creation & code patterns | [docs/backend/convention.md](docs/backend/convention.md) |
-| Backend stack, scripts & env vars | [docs/backend/stack.md](docs/backend/stack.md) |
-| Frontend folder structure & screens | [docs/frontend/architecture.md](docs/frontend/architecture.md) |
-| Frontend naming, file creation & code patterns | [docs/frontend/convention.md](docs/frontend/convention.md) |
-| Frontend requests: `fetchApi` & services | [docs/frontend/services.md](docs/frontend/services.md) |
-| Frontend stack & scripts | [docs/frontend/stack.md](docs/frontend/stack.md) |
+| Topic                                          | Location                                                       |
+| ---------------------------------------------- | -------------------------------------------------------------- |
+| Project purpose & domain                       | [docs/overview.md](docs/overview.md)                           |
+| Cross-app architecture, proxy, AI tooling      | [docs/architecture.md](docs/architecture.md)                   |
+| Repo-wide conventions (language, git, secrets) | [docs/convention.md](docs/convention.md)                       |
+| Backend folder structure & layering            | [docs/backend/architecture.md](docs/backend/architecture.md)   |
+| Backend naming, file creation & code patterns  | [docs/backend/convention.md](docs/backend/convention.md)       |
+| Backend stack, scripts & env vars              | [docs/backend/stack.md](docs/backend/stack.md)                 |
+| Frontend folder structure & screens            | [docs/frontend/architecture.md](docs/frontend/architecture.md) |
+| Frontend naming, file creation & code patterns | [docs/frontend/convention.md](docs/frontend/convention.md)     |
+| Frontend requests: `fetchApi` & services       | [docs/frontend/services.md](docs/frontend/services.md)         |
+| Frontend stack & scripts                       | [docs/frontend/stack.md](docs/frontend/stack.md)               |
 
 ## Tech stack at a glance
 

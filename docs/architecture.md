@@ -41,11 +41,11 @@ The backend is organized by **feature**. Each feature lives in `backend/src/api/
 routes → controller → service → database
 ```
 
-| Layer | Responsibility |
-|---|---|
-| `*.routes.ts` | Defines the paths and middlewares (auth, validation). |
+| Layer             | Responsibility                                               |
+| ----------------- | ------------------------------------------------------------ |
+| `*.routes.ts`     | Defines the paths and middlewares (auth, validation).        |
 | `*.controller.ts` | Reads the request, calls the service and sends the response. |
-| `*.service.ts` | Business logic and database queries. |
+| `*.service.ts`    | Business logic and database queries.                         |
 
 Current features: `auth`, `users`, `bookmarks` and `ratings`.
 
@@ -53,15 +53,15 @@ Full breakdown of each folder: [backend/architecture.md](backend/architecture.md
 
 Other folders in `backend/src/`:
 
-| Folder | Content |
-|---|---|
-| `config/` | Database, env vars, CORS, cookies, proxy probes and rate limits. |
-| `constants/` | Fixed values (API URLs, status messages, etc). |
-| `db/drizzle/` | Table schemas and relations (Drizzle ORM). |
-| `libs/` | JWT helpers. |
-| `middlewares/` | Authentication, validation and error handling. |
-| `types/` | Shared TypeScript types. |
-| `utils/` | Logger, response helpers and async wrappers. |
+| Folder         | Content                                                          |
+| -------------- | ---------------------------------------------------------------- |
+| `config/`      | Database, env vars, CORS, cookies, proxy probes and rate limits. |
+| `constants/`   | Fixed values (API URLs, status messages, etc).                   |
+| `db/drizzle/`  | Table schemas and relations (Drizzle ORM).                       |
+| `libs/`        | JWT helpers.                                                     |
+| `middlewares/` | Authentication, validation and error handling.                   |
+| `types/`       | Shared TypeScript types.                                         |
+| `utils/`       | Logger, response helpers and async wrappers.                     |
 
 ### Proxy
 
@@ -86,11 +86,11 @@ backend/src/api/proxy/
 - Rate limits follow the official limits of each API (`config/rateLimit.ts`). RAWG Free only has a monthly quota (20,000 requests), so it is split into a daily limit.
 - In development, the backend tests each external API on startup and prints the result (`config/proxy.ts`).
 
-| Target | Scope | Status |
-|---|---|---|
+| Target                    | Scope  | Status      |
+| ------------------------- | ------ | ----------- |
 | Tenrai (MyAnimeList data) | Animes | Implemented |
 | Tenrai (MyAnimeList data) | Mangas | Implemented |
-| RAWG | Games | Implemented |
+| RAWG                      | Games  | Implemented |
 
 ## Frontend
 
@@ -100,16 +100,16 @@ The frontend uses the Next.js App Router. The routes in `frontend/src/app/` are 
 app/<route>/page.tsx → components/screens/<Screen> → components/ui/
 ```
 
-| Folder | Content |
-|---|---|
-| `app/` | Routes, pages and layouts (Next.js conventions). |
+| Folder                | Content                                                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `app/`                | Routes, pages and layouts (Next.js conventions).                                                                            |
 | `components/screens/` | One screen per page, mostly Server Components. Screen-only constants, types, utils and hooks live in its `helpers/` folder. |
-| `components/ui/core/` | Primitive components (`Button`, `Field`, `Icon`). |
-| `constants/` | Fixed values (icon map, API routes). |
-| `libs/` | Helpers for external libraries (`cn()`, TanStack Query client). |
-| `services/` | Requests to the backend, one object per topic, built on `fetchApi`. See [frontend/services.md](frontend/services.md). |
-| `styles/` | Tailwind theme, utilities and fonts. |
-| `types/` | Shared TypeScript types. |
+| `components/ui/core/` | Primitive components (`Button`, `Field`, `Icon`).                                                                           |
+| `constants/`          | Fixed values (icon map, API routes).                                                                                        |
+| `libs/`               | Helpers for external libraries (`cn()`, TanStack Query client).                                                             |
+| `services/`           | Requests to the backend, one object per topic, built on `fetchApi`. See [frontend/services.md](frontend/services.md).       |
+| `styles/`             | Tailwind theme, utilities and fonts.                                                                                        |
+| `types/`              | Shared TypeScript types.                                                                                                    |
 
 Full breakdown of each folder: [frontend/architecture.md](frontend/architecture.md).
 
@@ -117,13 +117,13 @@ Full breakdown of each folder: [frontend/architecture.md](frontend/architecture.
 
 The project uses AI tools to help on development. They don't run in production; they only support who is coding.
 
-| Folder | Purpose |
-|---|---|
-| `CLAUDE.md` | Guides for AI agents (root and `backend/`). |
-| `.claude/skills/` | Project skills, e.g. `proxy-route` (add a new proxy scope), `shared-schema` (create Zod schemas in `shared/` from the Drizzle tables) and `doc-reviewer` (keep `docs/` updated). |
-| `.claude/agents/`, `.claude/commands/`, `.claude/hooks/` | Subagents, commands and hooks from the GSD workflow. |
-| `.mcp.json` | MCP servers for the project, e.g. Penpot (design files), running locally. |
-| `.planning/` | Artifacts generated by GSD, like the automated codebase snapshot. |
-| `graphify-out/` | Knowledge graph of the code, used to understand how files connect. |
+| Folder                                                   | Purpose                                                                                                                                                                          |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CLAUDE.md`                                              | Guides for AI agents (root and `backend/`).                                                                                                                                      |
+| `.claude/skills/`                                        | Project skills, e.g. `proxy-route` (add a new proxy scope), `shared-schema` (create Zod schemas in `shared/` from the Drizzle tables) and `doc-reviewer` (keep `docs/` updated). |
+| `.claude/agents/`, `.claude/commands/`, `.claude/hooks/` | Subagents, commands and hooks from the GSD workflow.                                                                                                                             |
+| `.mcp.json`                                              | MCP servers for the project, e.g. Penpot (design files), running locally.                                                                                                        |
+| `.planning/`                                             | Artifacts generated by GSD, like the automated codebase snapshot.                                                                                                                |
+| `graphify-out/`                                          | Knowledge graph of the code, used to understand how files connect.                                                                                                               |
 
 The files in `.planning/` and `graphify-out/` are generated automatically. When they differ from `docs/`, **`docs/` is the source of truth**.

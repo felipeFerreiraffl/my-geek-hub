@@ -4,12 +4,12 @@ Explanation about the naming and the logic to create files in the frontend. Gene
 
 ## Naming
 
-| Case | Used for | Examples |
-|---|---|---|
-| `camelCase` | Functions, variables, hooks, object properties and props. | `cn`, `withWeight`, `pwdShow`, `isFieldPwd`, `resolvedType` |
-| `PascalCase` | Components, interfaces, types and screen folders. | `Button`, `AuthScreen`, `ButtonProps`, `ButtonVariant`, `Auth/` |
-| `SCREAMING_SNAKE` | Fixed values declared outside the main function (the `export default`). | `ICONS`, `BUTTON_VARIANTS`, `AUTH_CONTENT` |
-| `kebab-case` | Folders and files of `app/`, images and SVG files. | `(auth)/auth/page.tsx`, `logo-dark.svg` |
+| Case              | Used for                                                                | Examples                                                        |
+| ----------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `camelCase`       | Functions, variables, hooks, object properties and props.               | `cn`, `withWeight`, `pwdShow`, `isFieldPwd`, `resolvedType`     |
+| `PascalCase`      | Components, interfaces, types and screen folders.                       | `Button`, `AuthScreen`, `ButtonProps`, `ButtonVariant`, `Auth/` |
+| `SCREAMING_SNAKE` | Fixed values declared outside the main function (the `export default`). | `ICONS`, `BUTTON_VARIANTS`, `AUTH_CONTENT`                      |
+| `kebab-case`      | Folders and files of `app/`, images and SVG files.                      | `(auth)/auth/page.tsx`, `logo-dark.svg`                         |
 
 ### Constants: inside or outside the component?
 
@@ -33,38 +33,38 @@ export default function Field({ type, ...props }: FieldProps) {
 
 ### Types
 
-| Pattern | Meaning | Example |
-|---|---|---|
-| `<Component>Props` | Props of a component (`interface`). | `ButtonProps`, `FieldProps` |
-| `<Component>Variant` | Variants of a component (union type). | `ButtonVariant` |
-| `<Component>Style` | Classes of each part of a variant. | `ButtonStyle` |
-| `<Screen><Thing>` | Types of a screen, in its `helpers/types.ts`. | `AuthPhase`, `AuthContent` |
+| Pattern              | Meaning                                       | Example                     |
+| -------------------- | --------------------------------------------- | --------------------------- |
+| `<Component>Props`   | Props of a component (`interface`).           | `ButtonProps`, `FieldProps` |
+| `<Component>Variant` | Variants of a component (union type).         | `ButtonVariant`             |
+| `<Component>Style`   | Classes of each part of a variant.            | `ButtonStyle`               |
+| `<Screen><Thing>`    | Types of a screen, in its `helpers/types.ts`. | `AuthPhase`, `AuthContent`  |
 
 - Props `interface`s extend the native element when the component wraps one: `interface ButtonProps extends ComponentProps<"button">`.
 - Fixed sets of values use union types (`"default" | "secondary"`) instead of TypeScript `enum`.
 
 ### Components
 
-| Kind | Name of the component | Example |
-|---|---|---|
-| Page (`app/`) | Always `Page`. | `export default function Page()` |
-| Screen | `<Screen>Screen`. | `AuthScreen` |
-| Screen aggregate | `<Screen><Part>`. | `AuthForm` |
-| UI component | Name of what it is. | `Button`, `Field`, `Icon` |
+| Kind             | Name of the component | Example                          |
+| ---------------- | --------------------- | -------------------------------- |
+| Page (`app/`)    | Always `Page`.        | `export default function Page()` |
+| Screen           | `<Screen>Screen`.     | `AuthScreen`                     |
+| Screen aggregate | `<Screen><Part>`.     | `AuthForm`                       |
+| UI component     | Name of what it is.   | `Button`, `Field`, `Icon`        |
 
 ## Files
 
 ### Folders and names
 
-| Folder | File name | Example |
-|---|---|---|
-| `app/` | Next.js special files, folders in `kebab-case`. | `(auth)/auth/page.tsx` |
-| `components/` | `PascalCase`, same name as the component. | `Button.tsx`, `AuthForm.tsx` |
-| `constants/`, `libs/`, `styles/` | `camelCase`, the name of what it holds. | `icons.tsx`, `cn.ts`, `fonts.ts` |
-| `styles/` (CSS partials) | `_` + `camelCase`. | `_themes.css`, `_utilities.css` |
-| `services/` | Topic in `camelCase` + `.service.ts` suffix, exporting a `<topic>Service` object. | `auth.service.ts` (`authService`) |
-| `types/` | `camelCase` + `.types.ts` suffix, or `.d.ts` for module declarations. | `general.types.ts`, `svgr.d.ts` |
-| `screens/<Screen>/helpers/` | Fixed name by role: `constants.ts`, `types.ts`, `utils.ts`, or `use<Part>.ts` for hooks. | `helpers/constants.ts`, `helpers/useAuthSwitch.ts` |
+| Folder                           | File name                                                                                | Example                                            |
+| -------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `app/`                           | Next.js special files, folders in `kebab-case`.                                          | `(auth)/auth/page.tsx`                             |
+| `components/`                    | `PascalCase`, same name as the component.                                                | `Button.tsx`, `AuthForm.tsx`                       |
+| `constants/`, `libs/`, `styles/` | `camelCase`, the name of what it holds.                                                  | `icons.tsx`, `cn.ts`, `fonts.ts`                   |
+| `styles/` (CSS partials)         | `_` + `camelCase`.                                                                       | `_themes.css`, `_utilities.css`                    |
+| `services/`                      | Topic in `camelCase` + `.service.ts` suffix, exporting a `<topic>Service` object.        | `auth.service.ts` (`authService`)                  |
+| `types/`                         | `camelCase` + `.types.ts` suffix, or `.d.ts` for module declarations.                    | `general.types.ts`, `svgr.d.ts`                    |
+| `screens/<Screen>/helpers/`      | Fixed name by role: `constants.ts`, `types.ts`, `utils.ts`, or `use<Part>.ts` for hooks. | `helpers/constants.ts`, `helpers/useAuthSwitch.ts` |
 
 Folders outside `components/screens/` are lowercase, and so is `helpers/` inside a screen. Folders in `libs/` name the scope of the library (`libs/css/`).
 
@@ -97,11 +97,11 @@ export default function Page() {
 
 The components of a screen (`index.tsx` and its aggregates) only hold **markup**. Anything else used only by that screen goes to `helpers/`, in the file of its role:
 
-| Goes to | When | Example |
-|---|---|---|
-| `helpers/constants.ts` | Fixed value (texts, field lists, options). | `AUTH_CONTENT` |
-| `helpers/types.ts` | Type or interface of the screen. | `AuthPhase`, `AuthContent` |
-| `helpers/utils.ts` | Pure function, with no React and no state. | `formatScore(score)` |
+| Goes to                | When                                                | Example                            |
+| ---------------------- | --------------------------------------------------- | ---------------------------------- |
+| `helpers/constants.ts` | Fixed value (texts, field lists, options).          | `AUTH_CONTENT`                     |
+| `helpers/types.ts`     | Type or interface of the screen.                    | `AuthPhase`, `AuthContent`         |
+| `helpers/utils.ts`     | Pure function, with no React and no state.          | `formatScore(score)`               |
 | `helpers/use<Part>.ts` | State, effects and event handlers of one aggregate. | `useAuthSwitch()` for `AuthSwitch` |
 
 Rules:

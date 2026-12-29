@@ -89,11 +89,11 @@ The page imports the folder, which resolves to its `index.tsx`: `import AuthScre
 
 Everything a screen needs that **isn't markup** lives in its `helpers/` folder, so the components only hold the layout and stay short. Each file has a fixed name by role, and is only created when there is something to put in it:
 
-| File | Content |
-|---|---|
-| `constants.ts` | Fixed values: static content, texts, field lists (`AUTH_CONTENT`). |
-| `types.ts` | Types and interfaces used by the screen and its helpers (`AuthPhase`, `AuthContent`). |
-| `utils.ts` | Pure functions: no React, no state (formatting, mapping, building values). |
+| File           | Content                                                                                             |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| `constants.ts` | Fixed values: static content, texts, field lists (`AUTH_CONTENT`).                                  |
+| `types.ts`     | Types and interfaces used by the screen and its helpers (`AuthPhase`, `AuthContent`).               |
+| `utils.ts`     | Pure functions: no React, no state (formatting, mapping, building values).                          |
 | `use<Part>.ts` | Custom hooks with the state and events of one aggregate (e.g. `useAuthSwitch.ts` for `AuthSwitch`). |
 
 **Why co-located?** The helpers of a screen only make sense for that screen. Keeping them next to it means a screen can be moved or deleted as one folder, and nothing global grows with one-off code.
@@ -108,19 +108,19 @@ The UI components of the project, reused across screens.
 
 - `core/` → **primitive** components: the most basic building blocks, with no knowledge of any screen (`Button`, `Field`, `Icon`).
 
-| File         | Content                                                                         |
-| ------------ | ------------------------------------------------------------------------------- |
-| `Button.tsx` | Button with variants (`default`, `secondary`) and animated corners on hover.    |
-| `Field.tsx`  | Input with label. Password fields get a button to show or hide the value.       |
-| `Icon.tsx`   | Renders an SVG or Phosphor icon, with an optional accessible label.             |
+| File         | Content                                                                      |
+| ------------ | ---------------------------------------------------------------------------- |
+| `Button.tsx` | Button with variants (`default`, `secondary`) and animated corners on hover. |
+| `Field.tsx`  | Input with label. Password fields get a button to show or hide the value.    |
+| `Icon.tsx`   | Renders an SVG or Phosphor icon, with an optional accessible label.          |
 
 ### `constants/`
 
 Fixed values used in more than one place, split by theme (values used by one screen only stay in its `helpers/constants.ts`).
 
-| File | Content |
-|---|---|
-| `api.ts` | `API_BASE_PATH` and `ROUTES`, the backend paths grouped by topic. |
+| File        | Content                                                                                        |
+| ----------- | ---------------------------------------------------------------------------------------------- |
+| `api.ts`    | `API_BASE_PATH` and `ROUTES`, the backend paths grouped by topic.                              |
 | `icons.tsx` | `ICONS`, the map of every icon used by the app, grouped by category (`status`, `social`, etc). |
 
 `icons.tsx` is the only `.tsx` file expected here: Phosphor icons need JSX to set a fixed `weight` (`withWeight(GithubLogoIcon, "fill")`).
@@ -129,11 +129,11 @@ Fixed values used in more than one place, split by theme (values used by one scr
 
 Setup and helpers that are specific to an **external library**, split by scope in folders.
 
-| File         | Content                                                                                                         |
-| ------------ | --------------------------------------------------------------------------------------------------------------- |
-| `css/cn.ts`  | `cn()`, which joins classes with `clsx` and solves conflicts with `tailwind-merge`, aware of the custom tokens. |
+| File                      | Content                                                                                                                                        |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `css/cn.ts`               | `cn()`, which joins classes with `clsx` and solves conflicts with `tailwind-merge`, aware of the custom tokens.                                |
 | `query/getQueryClient.ts` | Creates the TanStack Query client: a new one per request on the server, a single one in the browser. Sets the default `staleTime` and `retry`. |
-| `query/Providers.tsx` | Client Component that provides the query client, used by `app/layout.tsx`. |
+| `query/Providers.tsx`     | Client Component that provides the query client, used by `app/layout.tsx`.                                                                     |
 
 ### `services/`
 
@@ -145,13 +145,13 @@ Full explanation: [services.md](services.md).
 
 Everything related to the Tailwind setup and the fonts.
 
-| File              | Content                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `globals.css`     | Entry point, imported by `app/layout.tsx`. Imports Tailwind and the partials.                                      |
-| `_themes.css`     | Design tokens: raw values in `:root` (`--mgh-*`) and the Tailwind theme in `@theme` (fonts, text sizes, colors, radius). |
-| `_utilities.css`  | Custom utility classes with `@utility` (e.g. border widths: `border-x-thin`, `border-bold`).                       |
-| `_base.css`       | Global reset (margin, padding, box-sizing, etc).                                                                   |
-| `fonts.ts`        | Fonts loaded with `next/font/google` (Bricolage Grotesque for headings, IBM Plex Sans for body).                   |
+| File             | Content                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `globals.css`    | Entry point, imported by `app/layout.tsx`. Imports Tailwind and the partials.                                            |
+| `_themes.css`    | Design tokens: raw values in `:root` (`--mgh-*`) and the Tailwind theme in `@theme` (fonts, text sizes, colors, radius). |
+| `_utilities.css` | Custom utility classes with `@utility` (e.g. border widths: `border-x-thin`, `border-bold`).                             |
+| `_base.css`      | Global reset (margin, padding, box-sizing, etc).                                                                         |
+| `fonts.ts`       | Fonts loaded with `next/font/google` (Bricolage Grotesque for headings, IBM Plex Sans for body).                         |
 
 Files starting with `_` are **partials**: they are never imported directly, only through `globals.css`.
 

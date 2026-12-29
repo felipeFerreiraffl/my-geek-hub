@@ -80,14 +80,14 @@ New scopes are added with the `proxy-route` skill.
 
 Files that **prepare** something before the app uses it.
 
-| File           | Content                                                            |
-| -------------- | ------------------------------------------------------------------ |
-| `db.ts`        | Database client and connection check on startup.                   |
+| File           | Content                                                                          |
+| -------------- | -------------------------------------------------------------------------------- |
+| `db.ts`        | Database client and connection check on startup.                                 |
 | `cors.ts`      | CORS options: allowed origin, methods, headers, credentials and preflight cache. |
-| `cookie.ts`    | Name and options of the httpOnly refresh token cookie (`mgh_refresh`). |
-| `dotenv.ts`    | Validates the env vars with Zod. The app stops if any is invalid.  |
-| `rateLimit.ts` | Rate limiters, following the official limits of each external API. |
-| `proxy.ts`     | Probes that test each external API on startup (dev only).          |
+| `cookie.ts`    | Name and options of the httpOnly refresh token cookie (`mgh_refresh`).           |
+| `dotenv.ts`    | Validates the env vars with Zod. The app stops if any is invalid.                |
+| `rateLimit.ts` | Rate limiters, following the official limits of each external API.               |
+| `proxy.ts`     | Probes that test each external API on startup (dev only).                        |
 
 ### `constants/`
 

@@ -40,8 +40,7 @@ export const GameAddedByStatusSchema = z.object({
 export type GameAddedByStatus = z.infer<typeof GameAddedByStatusSchema>;
 
 // Search results (?search=) embed only { id, name, slug }; other lists embed full entries
-const embedded = <T extends z.ZodObject>(schema: T) =>
-  schema.partial().extend(RawgRefSchema.shape);
+const embedded = <T extends z.ZodObject>(schema: T) => schema.partial().extend(RawgRefSchema.shape);
 
 export const GamePlatformSchema = z.object({
   platform: embedded(RawgPlatformSchema),

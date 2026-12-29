@@ -8,11 +8,11 @@ Explanation of how the frontend calls the backend: what `fetchApi` does, why it 
 component → hook (TanStack Query) → service → fetchApi → /api/* (Next.js rewrite) → backend
 ```
 
-| Layer | Responsibility | Knows about |
-|---|---|---|
-| Hook | Loading, error, cache and what happens after the answer. | React, TanStack Query |
-| Service | Which route to call, with which method, payload and schema. | Routes, `shared/` schemas |
-| `fetchApi` | Sends the request, validates the answer and standardizes the errors. | HTTP, Zod |
+| Layer      | Responsibility                                                       | Knows about               |
+| ---------- | -------------------------------------------------------------------- | ------------------------- |
+| Hook       | Loading, error, cache and what happens after the answer.             | React, TanStack Query     |
+| Service    | Which route to call, with which method, payload and schema.          | Routes, `shared/` schemas |
+| `fetchApi` | Sends the request, validates the answer and standardizes the errors. | HTTP, Zod                 |
 
 ```txt
 src/
@@ -32,13 +32,13 @@ The only place of the frontend that calls `fetch` for the backend. It returns th
 fetchApi(path, { schema, body, headers, method, ...options });
 ```
 
-| Option | Description |
-|---|---|
-| `schema` | Zod schema of the `data` in the answer. Required: it validates the answer and defines the return type. |
-| `body` | Payload as a plain value. `fetchApi` turns it into JSON. |
-| `method` | `GET` by default. |
-| `headers` | Extra headers, such as `Authorization`. |
-| `...options` | Any other native `fetch` option (`signal`, `cache`, etc). |
+| Option       | Description                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------ |
+| `schema`     | Zod schema of the `data` in the answer. Required: it validates the answer and defines the return type. |
+| `body`       | Payload as a plain value. `fetchApi` turns it into JSON.                                               |
+| `method`     | `GET` by default.                                                                                      |
+| `headers`    | Extra headers, such as `Authorization`.                                                                |
+| `...options` | Any other native `fetch` option (`signal`, `cache`, etc).                                              |
 
 ### Steps
 
@@ -75,12 +75,12 @@ export const fetchApi = async <T>(
 
 `fetch` only rejects when there is no answer: a 401 or a 500 is a normal answer for it. That is why `res.ok` is checked, and why every failure becomes an `ApiRequestError`:
 
-| Case | `status` | `message` | `code` |
-|---|---|---|---|
-| No answer (network, canceled request) | `0` | `Network error` | — |
-| Error in the backend format | Sent by the backend | Sent by the backend (`UNAUTHORIZED`) | When the backend sends it (`EMAIL_TAKEN`) |
-| Error in another format | HTTP status | HTTP status text | — |
-| Success with an unexpected format | HTTP status (e.g. `200`) | `Unexpected response format` | — |
+| Case                                  | `status`                 | `message`                            | `code`                                    |
+| ------------------------------------- | ------------------------ | ------------------------------------ | ----------------------------------------- |
+| No answer (network, canceled request) | `0`                      | `Network error`                      | —                                         |
+| Error in the backend format           | Sent by the backend      | Sent by the backend (`UNAUTHORIZED`) | When the backend sends it (`EMAIL_TAKEN`) |
+| Error in another format               | HTTP status              | HTTP status text                     | —                                         |
+| Success with an unexpected format     | HTTP status (e.g. `200`) | `Unexpected response format`         | —                                         |
 
 - Use `status` and `code` to decide what to do. `message` is a generic text of the status, not a text for the user.
 - The original error of the first and last cases is kept in `cause`.
@@ -121,7 +121,9 @@ Rules:
 Routes with authentication receive the access token in the `Authorization` header:
 
 ```ts
-headers: { Authorization: `Bearer ${accessToken}` }
+headers: {
+  Authorization: `Bearer ${accessToken}`;
+}
 ```
 
 Login doesn't use it: the access token is part of its **answer**. The refresh token is never handled by the code, since it is an `httpOnly` cookie sent by the browser.

@@ -31,13 +31,13 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 <type>(<optional scope>): <short description>
 ```
 
-| Type | When to use |
-|---|---|
-| `feat` | New feature or behavior. |
-| `fix` | Bug fix. |
-| `refactor` | Code change that doesn't add a feature or fix a bug. |
-| `chore` | Maintenance: folder structure, dependencies, configs. |
-| `docs` | Documentation only. |
+| Type       | When to use                                           |
+| ---------- | ----------------------------------------------------- |
+| `feat`     | New feature or behavior.                              |
+| `fix`      | Bug fix.                                              |
+| `refactor` | Code change that doesn't add a feature or fix a bug.  |
+| `chore`    | Maintenance: folder structure, dependencies, configs. |
+| `docs`     | Documentation only.                                   |
 
 Examples:
 

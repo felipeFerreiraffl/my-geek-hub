@@ -15,8 +15,16 @@ export type TenraiImages = z.infer<typeof TenraiImagesSchema>;
 
 // Entries embedded in reviews/recommendations always carry every image size
 export const TenraiEntryImagesSchema = z.object({
-  jpg: z.object({ image_url: z.string(), small_image_url: z.string(), large_image_url: z.string() }),
-  webp: z.object({ image_url: z.string(), small_image_url: z.string(), large_image_url: z.string() }),
+  jpg: z.object({
+    image_url: z.string(),
+    small_image_url: z.string(),
+    large_image_url: z.string(),
+  }),
+  webp: z.object({
+    image_url: z.string(),
+    small_image_url: z.string(),
+    large_image_url: z.string(),
+  }),
 });
 export type TenraiEntryImages = z.infer<typeof TenraiEntryImagesSchema>;
 

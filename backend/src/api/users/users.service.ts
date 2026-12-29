@@ -14,10 +14,7 @@ export const findAllUsers = async (): Promise<User[]> => {
 };
 
 export const findUserById = async (id: string): Promise<User | null> => {
-  const [user] = await db
-    .select()
-    .from(usersTable)
-    .where(eq(usersTable.id, id));
+  const [user] = await db.select().from(usersTable).where(eq(usersTable.id, id));
 
   return user ?? null;
 };
@@ -42,15 +39,8 @@ export const createUser = async ({
   }
 };
 
-export const alterUser = async (
-  id: string,
-  user: Partial<User>,
-): Promise<User> => {
-  const [newUser] = await db
-    .update(usersTable)
-    .set(user)
-    .where(eq(usersTable.id, id))
-    .returning();
+export const alterUser = async (id: string, user: Partial<User>): Promise<User> => {
+  const [newUser] = await db.update(usersTable).set(user).where(eq(usersTable.id, id)).returning();
 
   return newUser;
 };
