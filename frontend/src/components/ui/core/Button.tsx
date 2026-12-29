@@ -58,6 +58,7 @@ export default function Button({ label, variant = "default", className, ...props
       className={cn(
         "group/button relative grid place-items-center bg-transparent py-1.5 px-6 border-thin rounded-md transition-all duration-300 ease-in-out",
         "disabled:opacity-60 disabled:cursor-not-allowed",
+        "focus-visible:outline-accent focus-visible:outline-1 focus-visible:outline-offset-1",
         BUTTON_VARIANTS[variant].button,
         className,
       )}
