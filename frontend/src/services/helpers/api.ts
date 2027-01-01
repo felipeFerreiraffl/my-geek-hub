@@ -3,7 +3,7 @@ import { ApiErrorSchema, apiResponse } from "@shared/schemas/response.schema";
 import { ZodType } from "zod";
 import { ApiRequestError } from "./classes";
 
-interface FetchApiOptions<T> extends Omit<RequestInit, "body"> {
+export interface FetchApiOptions<T> extends Omit<RequestInit, "body"> {
   schema: ZodType<T>;
   body?: unknown;
 }
